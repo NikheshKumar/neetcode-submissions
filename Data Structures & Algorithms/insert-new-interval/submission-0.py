@@ -1,0 +1,29 @@
+class Solution:
+    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:
+
+        res = []
+        i = 0
+        k1 = newInterval[0]
+        k2 = newInterval[1]
+        n = len(intervals)
+
+        while i<n and intervals[i][1] < newInterval[0]:
+            res.append(intervals[i])
+            i += 1
+
+        
+        while i<n and intervals[i][0] <= newInterval[1]:
+            k1 = min(intervals[i][0],k1)
+            k2 = max(intervals[i][1],k2)
+            i += 1
+
+        res.append([k1,k2])
+
+        while i<n:
+            res.append(intervals[i])
+            i+=1
+
+        return res
+
+
+        
